@@ -1,9 +1,7 @@
 # Ignore environment files and development dependencies
 .env
-.env.local
-.env.*.local
+.env.*
 .venv/
-venv/
 requirements-dev.txt
 
 # Ignore version control
@@ -31,3 +29,5 @@ Thumbs.db
 # Ignore images and docs that don't need to be in container
 images/
 README.md
+
+scripts/
