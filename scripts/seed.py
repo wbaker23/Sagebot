@@ -52,7 +52,12 @@ def generate_conversation(topic: str) -> list[dict]:
         max_tokens=2048,
         messages=[{"role": "user", "content": SEED_PROMPT.format(topic=topic)}],
     )
-    raw = response.content[0].text.strip()
+    try:
+        raw = response.content[0].text.strip()  # type: ignore
+    except AttributeError as e:
+        raise ValueError(
+            f"Response content missing 'text' attribute (got {type(response.content[0]).__name__}): {e}"
+        )
     # Strip markdown code fences if present
     if raw.startswith("```"):
         raw = raw.split("```")[1]
