@@ -91,7 +91,7 @@ Other suitable platforms: Fly.io, Render, DigitalOcean App Platform.
 
 ## Project structure
 
-```
+```markdown
 sagebot/
 ├── bot.py              # Entry point — initializes the bot and registers commands
 ├── search.py           # Discord search API client
@@ -107,7 +107,7 @@ sagebot/
 ## Configuration
 
 | Variable | Required | Description |
-|---|---|---|
+| --- | --- | --- |
 | `DISCORD_TOKEN` | Yes | Your bot's token from the Developer Portal |
 | `DISCORD_CLIENT_ID` | Yes | Your application's client ID |
 | `ANTHROPIC_API_KEY` | Yes | API key for Claude (or swap for another provider) |
