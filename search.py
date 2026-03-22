@@ -1,7 +1,8 @@
 import asyncio
-import aiohttp
 from dataclasses import dataclass
 from typing import Optional
+
+import aiohttp
 
 import config
 

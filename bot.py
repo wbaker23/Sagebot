@@ -1,10 +1,10 @@
+import aiohttp
 import discord
 from discord import app_commands
-import aiohttp
 
 import config
 from search import search_guild
-from synthesize import synthesize, format_reply
+from synthesize import format_reply, synthesize
 
 intents = discord.Intents.default()
 intents.message_content = True

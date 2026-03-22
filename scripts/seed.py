@@ -10,11 +10,12 @@ Usage:
 
 import argparse
 import json
-import time
-import requests
-import anthropic
-import sys
 import os
+import sys
+import time
+
+import anthropic
+import requests
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import config

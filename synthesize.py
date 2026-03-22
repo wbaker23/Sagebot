@@ -1,6 +1,7 @@
 import anthropic
-from search import SearchResult, format_context
+
 import config
+from search import SearchResult, format_context
 
 _client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
 
