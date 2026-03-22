@@ -1,0 +1,33 @@
+# Ignore environment files and development dependencies
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+requirements-dev.txt
+
+# Ignore version control
+.git/
+.gitignore
+
+# Ignore test and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+logs/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore images and docs that don't need to be in container
+images/
+README.md
