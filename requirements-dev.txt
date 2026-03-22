@@ -1,0 +1,12 @@
+# Development dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Code formatting
+black>=24.0.0,<25.0.0
+isort>=5.0.0,<6.0.0
+
+# Security scanning
+pip-audit>=2.6.0,<3.0.0
+
+# Base dependencies (for development)
+-r requirements.txt
