@@ -1,4 +1,5 @@
 import anthropic
+from anthropic.types import TextBlock
 
 import config
 from search import SearchResult, format_context
@@ -40,7 +41,15 @@ def synthesize(question: str, results: list[SearchResult]) -> tuple[str, list[st
         messages=[{"role": "user", "content": user_message}],
     )
 
-    answer = response.content[0].text.strip()
+    text_block = next(
+        (block for block in response.content if isinstance(block, TextBlock)), None
+    )
+    if not text_block:
+        raise ValueError(
+            f"No TextBlock found in response. Got content types: {[type(block).__name__ for block in response.content]}"
+        )
+
+    answer = text_block.text.strip()
     return answer, source_urls
 
 

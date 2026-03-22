@@ -16,6 +16,7 @@ import time
 
 import anthropic
 import requests
+from anthropic.types import TextBlock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import config
@@ -52,12 +53,14 @@ def generate_conversation(topic: str) -> list[dict]:
         max_tokens=2048,
         messages=[{"role": "user", "content": SEED_PROMPT.format(topic=topic)}],
     )
-    try:
-        raw = response.content[0].text.strip()  # type: ignore
-    except AttributeError as e:
+    text_block = next(
+        (block for block in response.content if isinstance(block, TextBlock)), None
+    )
+    if not text_block:
         raise ValueError(
-            f"Response content missing 'text' attribute (got {type(response.content[0]).__name__}): {e}"
+            f"No TextBlock found in response. Got content types: {[type(block).__name__ for block in response.content]}"
         )
+    raw = text_block.text.strip()
     # Strip markdown code fences if present
     if raw.startswith("```"):
         raw = raw.split("```")[1]
