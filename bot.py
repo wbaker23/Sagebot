@@ -28,7 +28,10 @@ class SageBot(discord.Client):
         await super().close()
 
     async def on_ready(self):
-        print(f"Sagebot is online as {self.user} (ID: {self.user.id})")
+        if self.user:
+            print(f"Sagebot is online as {self.user} (ID: {self.user.id})")
+        else:
+            print("Sagebot is ready, but user is not yet available.")
 
 
 bot = SageBot()
@@ -43,6 +46,12 @@ async def ask(interaction: discord.Interaction, question: str):
     if not guild_id:
         await interaction.followup.send(
             "This command can only be used inside a server."
+        )
+        return
+
+    if not bot._session:
+        await interaction.followup.send(
+            "Bot is not yet initialized. Please try again in a moment."
         )
         return
 
