@@ -22,7 +22,7 @@ async def search_guild(
     session: aiohttp.ClientSession,
     guild_id: int,
     query: str,
-    limit: int = None,
+    limit: Optional[int] = None,
     max_retries: int = 5,
 ) -> list[SearchResult]:
     """
